@@ -1260,7 +1260,8 @@ mod tests {
             // macOS Intel is unsupported: PyTorch ships no x86_64 macOS wheels after 2.2.2,
             // and pinning it there kept known-vulnerable torch versions in the dependency set.
             assert!(
-                !content.contains("platform_machine == \"x86_64\"") && !content.contains("torch==2.2.2"),
+                !content.contains("platform_machine == \"x86_64\"")
+                    && !content.contains("torch==2.2.2"),
                 "{label} must not reintroduce macOS Intel-only pins (torch==2.2.2 etc.)"
             );
         }
