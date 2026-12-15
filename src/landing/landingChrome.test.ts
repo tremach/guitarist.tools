@@ -275,7 +275,8 @@ describe('initScrollFadeHints', () => {
     vi.stubGlobal('CSS', { supports: () => false });
     vi.stubGlobal(
       'IntersectionObserver',
-      vi.fn((cb: (entries: Array<{ target: unknown; intersectionRatio: number }>) => void) => {
+      // `function`, not an arrow: vitest 4 mocks invoked with `new` need a constructible implementation.
+      vi.fn(function (cb: (entries: Array<{ target: unknown; intersectionRatio: number }>) => void) {
         callbacks.push(cb);
         return { observe: vi.fn(), disconnect };
       }),
