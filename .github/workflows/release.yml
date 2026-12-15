@@ -113,7 +113,6 @@ jobs:
                 'Includes the full native Rust audio backend (**CoreAudio** on macOS, **WASAPI** on Windows, **ALSA** on Linux) supporting any guitar amp modeler or USB audio interface (Fractal, Line 6 Helix, Neural DSP Quad Cortex, Kemper, Boss Katana, Focusrite Scarlett, Universal Audio, Audient, MOTU, Behringer, etc.), plus local Songs Studio stem separation, synchronized tabs, and offline Tab Builder storage.',
                 '',
                 '- **macOS (Apple Silicon)**: `*_aarch64.dmg`',
-                '- **macOS (Intel)**: `*_x64.dmg`',
                 '- **Windows (64-bit)**: `*_x64-setup.exe` (NSIS), `*_x64_en-US.msi` (MSI), or `*_x64-portable.zip` (no-install portable ZIP)',
                 '- **Linux (64-bit)**: `*.AppImage`, `*.deb`, or `*.rpm`',
                 '',
@@ -161,12 +160,6 @@ jobs:
             arch: aarch64
             target: aarch64-apple-darwin
             args: --target aarch64-apple-darwin
-          - label: macOS Intel (x64)
-            platform: macos-15-intel
-            os: macos
-            arch: x86_64
-            target: x86_64-apple-darwin
-            args: --target x86_64-apple-darwin
           - label: Windows (x64)
             platform: windows-latest
             os: windows
@@ -226,16 +219,16 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Check Rust formatting (macOS Intel — other targets verified by verify-ci)
-        if: matrix.target == 'x86_64-apple-darwin'
+      - name: Check Rust formatting (macOS — other targets verified by verify-ci)
+        if: matrix.target == 'aarch64-apple-darwin'
         run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
 
-      - name: Run Rust Clippy lints (macOS Intel — other targets verified by verify-ci)
-        if: matrix.target == 'x86_64-apple-darwin'
+      - name: Run Rust Clippy lints (macOS — other targets verified by verify-ci)
+        if: matrix.target == 'aarch64-apple-darwin'
         run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 
-      - name: Run Rust audio backend unit tests (macOS Intel — other targets verified by verify-ci)
-        if: matrix.target == 'x86_64-apple-darwin'
+      - name: Run Rust audio backend unit tests (macOS — other targets verified by verify-ci)
+        if: matrix.target == 'aarch64-apple-darwin'
         run: cargo test --manifest-path src-tauri/Cargo.toml
 
       - name: Stage bundled standalone sidecars (FFmpeg, FFprobe)

@@ -975,14 +975,10 @@ fn build_uv_tracks_install_args(
     target: &str,
     use_requirements_file: bool,
     force_cpu_torch: bool,
-    is_macos_x86_64: bool,
 ) -> Vec<&str> {
     let mut args = Vec::new();
     if force_cpu_torch {
         args.push("--torch-backend=cpu");
-    }
-    if is_macos_x86_64 {
-        args.push("numpy>=1.26.0,<2");
     }
     if use_requirements_file {
         args.push("-r");
@@ -1111,12 +1107,10 @@ fn run_venv_setup(
     // Prefer installing from requirements.txt so read-only app bundles never receive *.egg-info writes
     let req_file = engine_dir.join("requirements.txt");
     let force_cpu_torch = should_force_linux_cpu_torch();
-    let is_macos_x86_64 = cfg!(all(target_os = "macos", target_arch = "x86_64"));
     if let Some(uv) = uv_bin {
         if req_file.is_file() {
             let req_str = req_file.to_string_lossy().to_string();
-            let args =
-                build_uv_tracks_install_args(&req_str, true, force_cpu_torch, is_macos_x86_64);
+            let args = build_uv_tracks_install_args(&req_str, true, force_cpu_torch);
             uv_bootstrap::uv_pip_install(
                 &uv,
                 &venv_python,
@@ -1127,7 +1121,7 @@ fn run_venv_setup(
                 "Installing Track Extraction dependencies failed",
             )?;
         } else {
-            let args = build_uv_tracks_install_args(".", false, force_cpu_torch, is_macos_x86_64);
+            let args = build_uv_tracks_install_args(".", false, force_cpu_torch);
             uv_bootstrap::uv_pip_install(
                 &uv,
                 &venv_python,
@@ -1263,29 +1257,11 @@ mod tests {
                 content.contains("fastapi>=0.115.0,<0.136"),
                 "{label} must pin fastapi>=0.115.0,<0.136 to avoid opentelemetry-api 1.46 ASGI crash"
             );
+            // macOS Intel is unsupported: PyTorch ships no x86_64 macOS wheels after 2.2.2,
+            // and pinning it there kept known-vulnerable torch versions in the dependency set.
             assert!(
-                content.contains("audio-separator[cpu]==0.24.1; sys_platform == \"darwin\" and platform_machine == \"x86_64\""),
-                "{label} must pin audio-separator[cpu]==0.24.1 on macOS Intel x86_64 (torch<=2.2.2)"
-            );
-            assert!(
-                content.contains(
-                    "torch==2.2.2; sys_platform == \"darwin\" and platform_machine == \"x86_64\""
-                ),
-                "{label} must pin torch==2.2.2 on macOS Intel x86_64"
-            );
-            assert!(
-                content.contains(
-                    "demucs==4.0.1; sys_platform == \"darwin\" and platform_machine == \"x86_64\""
-                ),
-                "{label} must pin demucs==4.0.1 on macOS Intel x86_64 (avoids sphn>=0.1.12 without x86_64 wheels)"
-            );
-            assert!(
-                content.contains(
-                    "numba<0.63; sys_platform == \"darwin\" and platform_machine == \"x86_64\""
-                ) && content.contains(
-                    "llvmlite<0.46; sys_platform == \"darwin\" and platform_machine == \"x86_64\""
-                ),
-                "{label} must pin numba<0.63 and llvmlite<0.46 on macOS Intel x86_64 (last prebuilt x86_64 wheels)"
+                !content.contains("platform_machine == \"x86_64\"") && !content.contains("torch==2.2.2"),
+                "{label} must not reintroduce macOS Intel-only pins (torch==2.2.2 etc.)"
             );
         }
     }
@@ -1307,17 +1283,17 @@ mod tests {
     }
 
     #[test]
-    fn builds_cpu_torch_uv_args_for_non_nvidia_linux_and_numpy_pin_for_intel_mac() {
-        let linux_cpu = build_uv_tracks_install_args("requirements.txt", true, true, false);
+    fn builds_cpu_torch_uv_args_for_non_nvidia_linux() {
+        let linux_cpu = build_uv_tracks_install_args("requirements.txt", true, true);
         assert_eq!(
             linux_cpu,
             vec!["--torch-backend=cpu", "-r", "requirements.txt"]
         );
 
-        let intel_mac = build_uv_tracks_install_args(".", false, false, true);
-        assert_eq!(intel_mac, vec!["numpy>=1.26.0,<2", "."]);
+        let pyproject = build_uv_tracks_install_args(".", false, false);
+        assert_eq!(pyproject, vec!["."]);
 
-        let default_args = build_uv_tracks_install_args("requirements.txt", true, false, false);
+        let default_args = build_uv_tracks_install_args("requirements.txt", true, false);
         assert_eq!(default_args, vec!["-r", "requirements.txt"]);
     }
 

@@ -57,7 +57,6 @@ describe('buildUpdaterManifest (scripts/build-updater-manifest.mjs)', () => {
     expect(manifest?.pub_date).toBe('2026-12-13T05:00:00.000Z');
     expect(Object.keys(manifest?.platforms ?? {}).sort()).toEqual([
       'darwin-aarch64',
-      'darwin-x86_64',
       'linux-x86_64',
       'linux-x86_64-appimage',
       'windows-x86_64',

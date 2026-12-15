@@ -20,11 +20,6 @@ export const UPDATER_PLATFORM_RULES = [
     assetPattern: /_aarch64\.app\.tar\.gz$/i,
   },
   {
-    id: 'darwin-x86_64',
-    targets: ['darwin-x86_64'],
-    assetPattern: /_x64\.app\.tar\.gz$/i,
-  },
-  {
     id: 'windows-x86_64-nsis',
     targets: ['windows-x86_64-nsis', 'windows-x86_64'],
     assetPattern: /_x64-setup\.exe$/i,

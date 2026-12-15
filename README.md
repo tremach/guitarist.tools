@@ -13,7 +13,7 @@ Everything runs locally in your browser: practice routines, statistics, live gui
 ### Option 2: Install the Desktop App *(Recommended)*
 Download the latest installer for your OS from **[GitHub Releases](https://github.com/Guitarist-Tools/guitarist.tools/releases/latest)**:
 
-- **macOS (Apple Silicon & Intel):** Download the `.dmg`, open it, and drag **Guitarist Tools** into **Applications**.
+- **macOS (Apple Silicon only):** Download the `.dmg`, open it, and drag **Guitarist Tools** into **Applications**.
   *(First launch on macOS Sequoia 15+ if not Apple-notarized: run `xattr -cr "/Applications/Guitarist Tools.app"`, or allow it in **System Settings → Privacy & Security → Open Anyway**.)*
 - **Windows (x64):** Download and run the `.exe` (NSIS) or `.msi` installer, or download the **`*_x64-portable.zip`** archive to extract and run `Guitarist Tools.exe` without installing (stores all data in a local `data/` folder beside the executable).
   *(First launch on Windows: click **More info → Run anyway** if SmartScreen prompts for an unsigned binary. Portable ZIP requires the Microsoft Edge WebView2 Runtime, which is pre-installed on Windows 11 and updated Windows 10 systems.)*
