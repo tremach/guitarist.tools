@@ -193,7 +193,7 @@ npm run rust:check
   - `Rust Checks` — `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, and `cargo check --release` across Linux, macOS, and Windows
   - `Desktop Binary E2E` — real compiled Tauri desktop binary E2E on Linux (WebKitGTK) and Windows (WebView2), plus Windows sidecar, portable ZIP, Portable Mode E2E, and runtime-pack smoke tests
   - `Python Tracks Engine Tests` — pytest suites for `src-tauri/tracks-engine` and `src-tauri/jam-engine`
-- **Desktop release gate (`.github/workflows/release.yml`):** Tagged releases (`vX.Y.Z`) run the entire `ci.yml` suite on the exact tagged commit before building installers. Platform bundles, macOS signature checks, Windows portable ZIPs, and standalone AI runtime packs are uploaded to a **draft** release first and are only published once all CI checks and all four platform builds (`macOS ARM64`, `macOS Intel`, `Windows x64`, `Linux x64`) succeed.
+- **Desktop release gate (`.github/workflows/release.yml`):** Tagged releases (`vX.Y.Z`) run the entire `ci.yml` suite on the exact tagged commit before building installers. Platform bundles, macOS signature checks, Windows portable ZIPs, and standalone AI runtime packs are uploaded to a **draft** release first and are only published once all CI checks and all three platform builds (`macOS ARM64`, `Windows x64`, `Linux x64`) succeed. Intel Macs are not supported: PyTorch publishes no macOS x86_64 wheels after 2.2.2.
 
 ### Pull Request Guidelines
 - For any new feature, link to the approved GitHub Discussion or issue where the design was agreed upon first.

@@ -228,9 +228,6 @@ function main() {
     if (osName === 'linux') {
       // Avoid bundling ~3.5 GB of NVIDIA CUDA wheels into the portable Linux runtime pack
       platformArgs.push('--torch-backend=cpu');
-    } else if (osName === 'macos' && arch === 'x86_64') {
-      // PyTorch 2.2.2 (final macOS Intel x86_64 wheel) was compiled against NumPy 1.x C-API
-      platformArgs.push('numpy>=1.26.0,<2');
     }
     run(
       'uv',
